@@ -1025,11 +1025,7 @@ static irqreturn_t taurus_pcie_irq_handler(int irq, void *arg)
 	/* Ack latched status bits before dispatching so new MSIs aren't lost. */
 	taurus_pcie_writel(pcie, val, PCIE_GLBL_INTERRUPT_0);
 
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
-	if ((val & INT_MSI_CTR_INT) && pp->msi_irq_domain)
-#else
 	if ((val & INT_MSI_CTR_INT) && pp->irq_domain)
-#endif
 		dw_handle_msi_irq(pp);
 
 	if (pcie->intx_domain) {
